@@ -1,35 +1,57 @@
 package PACKAGE_NAME.lms.model;
 
 
-public class Libaryitem {
 
 
+public abstract class Libaryitem {
 
-    public abstract class LibraryItem {
         private String id;
         private String title;
         private boolean isBorrowed;
+        private Member loanMember;
 
-        public LibraryItem(String id, String title) {
-            // TODO: call setId(id) and setTitle(title) - do NOT assign directly
-            // TODO: set isBorrowed to false
+        public Libaryitem(String id, String title) {
+            setTitle(title);
+            setId(id);
+            isBorrowed = false;
         }
 
-        // TODO: getters - getId(), getTitle(), isBorrowed()
+        public String getId() {
+            return id;
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
         public void setId(String id) {
-            // TODO: if id is null or blank, throw
-            // new IllegalArgumentException("Id cannot be blank")
-            // TODO: otherwise assign it
+            if(id.trim().isBlank()){
+                new IllegalArgumentException("Id cannot be blank");
+            }else{
+                this.id = id.trim();
+            }
+        }
+        public void setTitle(String Title) {
+            if(Title.trim().isBlank()){
+                new IllegalArgumentException("Title cannot be blank");
+            }else{
+                this.title = Title.trim();
+            }
         }
 
-        // TODO: setTitle(String title) - same pattern, message "Title cannot be blank"
-        public void borrowItem() { /* TODO */ }
+        public void loan(Member m) {
+            loanMember = m;
+            isBorrowed = true;
 
-        public void returnItem() { /* TODO */ }
+        }
+
+        public void returnItem() {
+            loanMember = null;
+            isBorrowed = false;
+        }
 
         public double calculateLateFee(int daysLate) {
-            // TODO: return daysLate * 10.0 (the default rate)
-            return 0;
+            return daysLate *10.0;
         }
 
         @Override
@@ -37,8 +59,11 @@ public class Libaryitem {
             // TODO: return readable text about this item, e.g.
             // Book{id='B001', title='Clean Code', borrowed=false}
 
-            return null;
+            String str = "{id='%s', title='%s', borrowed='%s'}";
+            String result = String.format(str,id,title,isBorrowed);
+
+            return result;
         }
     }
-}
+
 
