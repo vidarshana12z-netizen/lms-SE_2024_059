@@ -1,12 +1,15 @@
-package PACKAGE_NAME.lms.model;
+package src.lms.model;
 
-public class Book extends Libaryitem {
+public class Book extends Libaryitem implements  Reservable{
     private String author;
+    private  boolean isReserved;
+    private Member reservedMember;
 
 
     public Book(String id, String title, String author) {
         super(id,title);
         setAuthor(author);
+        isReserved = false;
 
     }
 
@@ -30,6 +33,23 @@ public class Book extends Libaryitem {
         String s = super.toString();
 
         return "book"+s;
+    }
+
+    @Override
+    public void reserve(Member m) {
+        reservedMember = m;
+        isReserved = true;
+    }
+
+    @Override
+    public void cancelReservation() {
+        reservedMember = null;
+        isReserved = false;
+    }
+
+    @Override
+    public boolean isReserved() {
+        return isReserved;
     }
 }
 

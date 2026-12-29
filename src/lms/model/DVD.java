@@ -1,4 +1,4 @@
-package PACKAGE_NAME.lms.model;
+package src.lms.model;
 
 public class DVD extends Libaryitem {
     private int durationMinutes;

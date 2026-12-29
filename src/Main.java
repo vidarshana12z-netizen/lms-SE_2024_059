@@ -1,34 +1,42 @@
-package PACKAGE_NAME;
+package src;
 
-import PACKAGE_NAME.lms.model.*;
-import PACKAGE_NAME.lms.services.Library;
+import src.lms.model.*;
+import src.lms.services.Library;
 
 
 public class Main {
     public static void main(String[] args) {
         Library library = new Library();
 
-        Book b1 = new Book("B001", "Clean Code", "Robert C. Martin");
-        Book b2 = new Book("B002", "Effective Java", "Joshua Bloch");
-        DVD d1 = new DVD("D001", "Introduction to Algorithms", 120);
+        Book book = new Book("B001", "Clean Code", "Robert C. Martin");
+        DVD dvd = new DVD("D001", "Introduction to Algorithms", 120);
+        Magazine mag = new Magazine("G001", "Software Weekly", 42);
 
-        // Static binding: the compiler picks the overload matching each
-        // variable's DECLARED type (Book, Book, DVD) at compile time.
-        library.addItem(b1);
-        library.addItem(b2);
-        library.addItem(d1);
+        library.addItem(book);
+        library.addItem(dvd);
+        library.addItem(mag);
 
-        library.addMember(new Student("M001", "Nadeesha Perera"));
-        library.addMember(new Staff("M002", "Mr. Kasun Silva"));
+        Student nadeesha = new Student("M001", "Nadeesha Perera");
+        Staff kasun = new Staff("M002", "Mr. Kasun Silva");
+        library.addMember(nadeesha);
+        library.addMember(kasun);
 
-        library.listItem();
-        library.listMembers();
-
-        // Dynamic binding: same loop, different calculateLateFee() per object.
+        // Abstract method: three classes, three different fee rules
         library.printLateFeeAll(3);
 
-        // instanceof: only DVDs can be streamed.
-        library.streamIfPossible(d1);
-        library.streamIfPossible(b1);
+        // Loanable interface
+        System.out.println("--- Loans ---");
+        library.lend(book, nadeesha);
+        library.lend(book, kasun);      // already on loan
+        library.lend(dvd, kasun);
+        library.lend(mag, kasun);
+
+        // Reservable interface: only Book qualifies
+        System.out.println("--- Reservations ---");
+        library.reserveIfPossible(book, kasun);
+        library.reserveIfPossible(dvd, nadeesha);
+
+        // Comparable
+        library.printMembersByActivity();
     }
 }

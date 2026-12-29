@@ -1,4 +1,4 @@
-package PACKAGE_NAME.lms.model;
+package src.lms.model;
 
 public class Staff extends  Member{
     private static final int Limit = 10;
