@@ -12,12 +12,16 @@ public class DVD extends Libaryitem {
         return durationMinutes;
     }
 
+    public void Streaming(){
+        System.out.println("Streaming \""+getTitle()+"\" ("+getDurationMinutes()+" min)...");
+    }
+
     public void setDurationMinutes(int durationMinutes) {
         this.durationMinutes = durationMinutes;
     }
 
     public double calculateLateFee(int daysLate) {
-        // TODO: DVDs cost 25.0 per day late
+
         return daysLate * 25.0;
     }
 }

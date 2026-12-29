@@ -8,6 +8,7 @@ public abstract class Libaryitem {
         private String id;
         private String title;
         private boolean isBorrowed;
+        private Member loanMember;
 
         public Libaryitem(String id, String title) {
             setTitle(title);
@@ -38,9 +39,16 @@ public abstract class Libaryitem {
             }
         }
 
-        public void borrowItem() { /* TODO */ }
+        public void loan(Member m) {
+            loanMember = m;
+            isBorrowed = true;
 
-        public void returnItem() { /* TODO */ }
+        }
+
+        public void returnItem() {
+            loanMember = null;
+            isBorrowed = false;
+        }
 
         public double calculateLateFee(int daysLate) {
             return daysLate *10.0;

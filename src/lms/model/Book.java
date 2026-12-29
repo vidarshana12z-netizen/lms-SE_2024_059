@@ -20,11 +20,8 @@ public class Book extends Libaryitem {
 
     public double calculateLateFee(int i) {
 
-        return 0;
+        return super.calculateLateFee(i);
     }
-    // TODO: getAuthor()
-    // TODO: setAuthor(String author) - reject null/blank with
-    // IllegalArgumentException("Author cannot be blank")
 
 
     @Override

@@ -4,12 +4,14 @@ public class Member {
     private String memberId;
     private String name;
     private int borrowedCount;
+    private int borrowingLimit;
 
 
-    public Member(String memberId,String name){
+    public Member(String memberId,String name,int borrowingLimit){
         setName(name);
         setMemberId(memberId);
         this.borrowedCount = 0;
+        this.borrowingLimit = borrowingLimit;
 
     }
 

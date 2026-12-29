@@ -1,8 +1,6 @@
 package PACKAGE_NAME;
 
-import PACKAGE_NAME.lms.model.Book;
-import PACKAGE_NAME.lms.model.DVD;
-import PACKAGE_NAME.lms.model.Member;
+import PACKAGE_NAME.lms.model.*;
 import PACKAGE_NAME.lms.services.Library;
 
 
@@ -10,20 +8,27 @@ public class Main {
     public static void main(String[] args) {
         Library library = new Library();
 
-        library.addBook(new Book("Clean Code", "Robert C. Martin", "978-0132350884"));
-        library.addBook(new Book("Effective Java", "Joshua Bloch", "978-0134685991"));
-        library.addBook(new Book("The Pragmatic Programmer", "Hunt & Thomas", "978-0135957059"));
+        Book b1 = new Book("B001", "Clean Code", "Robert C. Martin");
+        Book b2 = new Book("B002", "Effective Java", "Joshua Bloch");
+        DVD d1 = new DVD("D001", "Introduction to Algorithms", 120);
 
-        library.addMember(new Member("M001", "Nadeesha Perera"));
-        library.addMember(new Member("M002", "Kasun Silva"));
+        // Static binding: the compiler picks the overload matching each
+        // variable's DECLARED type (Book, Book, DVD) at compile time.
+        library.addItem(b1);
+        library.addItem(b2);
+        library.addItem(d1);
 
-        library.listBooks();
+        library.addMember(new Student("M001", "Nadeesha Perera"));
+        library.addMember(new Staff("M002", "Mr. Kasun Silva"));
+
+        library.listItem();
         library.listMembers();
 
-        try {
-            library.addBook(new Book("", "Nobody", "000-0000000000"));
-        } catch (IllegalArgumentException e) {
-            System.out.println("Rejected invalid book: " + e.getMessage());
-        }
+        // Dynamic binding: same loop, different calculateLateFee() per object.
+        library.printLateFeeAll(3);
+
+        // instanceof: only DVDs can be streamed.
+        library.streamIfPossible(d1);
+        library.streamIfPossible(b1);
     }
 }
